@@ -1,0 +1,43 @@
+common:
+  ContainerRegistryUrl: test32971.azurecr.io
+  ConnectionString: Driver={ODBC Driver 18 for SQL Server};Server=tcp:test32971.database.windows.net,1433;Database=testerdb1;Uid=mysqladmin;Pwd=SecureP@ssw0rd!;Encrypt=yes;TrustServerCertificate=no;Connection Timeout=30;
+
+ui:
+  replicas: 2
+  image:
+    name: todo-ui-image
+    tag: v2
+  servicePort: 80
+  targetPort: 80
+  ingress: 
+    host: ui.collegesmate.shop
+
+addtask:
+  replicas: 2
+  image:
+    name: add-task-image
+    tag: v2
+  servicePort: 8080
+  targetPort: 80
+  ingress:
+    host: add-task.collegesmate.shop
+
+gettask:
+  replicas: 2
+  image:
+    name: get-task-image
+    tag: v2
+  servicePort: 8080
+  targetPort: 80
+  ingress:
+    host: get-task.collegesmate.shop
+
+deletetask:
+  replicas: 2
+  image:
+    name: delete-task-image
+    tag: v2
+  servicePort: 8080
+  targetPort: 80
+  ingress:
+    host: delete-task.collegesmate.shop

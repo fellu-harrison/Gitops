@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ .Release.Name }}-add-task-ingress
+spec:
+  ingressClassName: {{ .Values.addtask.ingress.ingressClass }}
+  rules:
+    - host: {{ .Values.addtask.ingress.host }}
+      http:
+        paths:
+          - pathType: Prefix
+            path: "/"
+            backend:
+              service:
+                name: {{ .Release.Name }}-add-task-api
+                port:
+                  number: {{ .Values.addtask.servicePort }}

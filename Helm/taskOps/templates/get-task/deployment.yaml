@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-deployment-get-task
+spec:
+  replicas: {{ .Values.gettask.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-app-get-task
+  template:
+    metadata:
+      name: demo-pod
+      labels:
+        app: {{ .Release.Name }}-app-get-task
+    spec:
+      containers:
+      - name: {{ .Release.Name }}-container
+        image: {{ .Values.common.ContainerRegistryUrl }}/{{ .Values.gettask.image.name }}:{{ .Values.gettask.image.tag }}
+        imagePullPolicy: Always
+        ports:
+        - containerPort: {{ .Values.gettask.targetPort }}
+        env:
+        - name: CONNECTION_STRING
+          value: {{ .Values.common.ConnectionString }}
+  strategy:
+    type: RollingUpdate
